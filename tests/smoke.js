@@ -78,7 +78,7 @@ assert.equal(classifyInjury("Сотрясение головного мозга"
 assert.equal(classifyInjury("Перелом позвонка").percent,null,"vertebra count must be clarified");
 assert.equal(classifyInjury("Перелом ребер").percent,null,"rib count must be clarified");
 assert.equal(classifyInjury("Разрыв легкого").candidate,null,"isolated lung rupture must be recognized but not assigned point 19a without a listed complication");
-assert.equal(classifyInjury("Разрыв легкого").category,"chest","lung rupture must be routed to chest injury classification");
+assert.equal(classifyInjury("Разрыв легкого").region,"chest","lung rupture must be routed to chest injury classification");
 assert.equal(classifyInjury("Разрыв обоих легких с двусторонним пневмотораксом").percent,null,"bilateral lung complications must not be assigned the unilateral point 19a percentage");
 assert.equal(classifyInjury("Разрыв легкого с пневмотораксом").percent,null,"point 19a requires documented laterality");
 console.log("Passed head, spine and chest classifier tests.");
