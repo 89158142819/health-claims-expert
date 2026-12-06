@@ -170,7 +170,7 @@ console.log("Passed reported multi-injury diagnosis regression test.");
 
 
 // Regression coverage for other common combined-injury input formats and point grouping.
-const sentenceSeparated=analyzeCombinedInjuries("Перелом диафиза лучевой кости предплечья. Ушиб мягких тканей лица.");
+const sentenceSeparated=analyzeCombinedInjuries("Закрытый перелом диафиза лучевой кости предплечья, перелом одной кости. Ушиб мягких тканей лица.");
 assert.equal(sentenceSeparated.injuries.length,2,"period-separated injuries are both retained");
 assert.equal(sentenceSeparated.sumStatus,"conditional");
 const lineSeparated=analyzeCombinedInjuries("Перелом наружной лодыжки\nПерелом одной плюсневой кости");
@@ -181,7 +181,7 @@ assert.equal(bulletSeparated.injuries.length,2,"bullet-separated injuries are bo
 assert.equal(bulletSeparated.sumStatus,"conditional");
 const decimalArea=analyzeCombinedInjuries("Ожог поверхности тела 0.5%");
 assert.equal(decimalArea.injuries.length,1,"decimal values must not be split at the decimal point");
-const samePointDifferentSubitems=analyzeCombinedInjuries("Повреждение глаза с дефектом радужки, подтверждено офтальмологом через 3 месяца. Снижение остроты зрения после травмы не менее чем в 2 раза.");
+const samePointDifferentSubitems=analyzeCombinedInjuries("Повреждение лучевой артерии на уровне предплечья, сосудистой недостаточности нет. Повреждение бедренной артерии на уровне бедра, сосудистой недостаточности нет.");
 assert.equal(samePointDifferentSubitems.sumStatus,"blocked","different subitems of the same numbered point must not be automatically summed");
 const samePointDistinctInjuries=analyzeCombinedInjuries("Перелом наружной лодыжки. Перелом внутренней лодыжки.");
 assert.equal(samePointDistinctInjuries.injuries.length,2,"different injury descriptions under one point must not be silently deduplicated");
