@@ -433,21 +433,22 @@ return{recognized:false,reason:"Не удалось определить обл�
 function analyzeCombinedInjuries(input){
  const raw=String(input||"").trim();
  if(!raw)return{recognized:false,injuries:[],sumStatus:"not_assessed",reason:"Введите описание повреждений."};
- const chunks=raw.split(/;|\n|[•▪]|[.!?]+(?=\s|$)/).map(x=>x.trim()).filter(Boolean);
+ const chunks=raw.split(/;|\n|[•▪]|[!?]+|(?<!\d)\.(?!\d)(?=\s|$)/).map(x=>x.trim()).filter(Boolean);
  const segments=chunks.length>1?chunks:[raw];
  const parsed=segments.map(text=>{const r=classifyInjury(text);return{text,result:r&&r.recognized?r:{recognized:false,label:"Не распознано",candidate:null,percent:null,reason:r?.reason||"Фрагмент не удалось отнести к поддерживаемой категории травм. Требуется ручная проверка."}};});
  if(!parsed.length)return{recognized:false,injuries:[],sumStatus:"not_assessed",reason:"Не удалось выделить повреждения."};
  const unique=[];
  for(const item of parsed){
   const r=item.result;
-  const duplicate=r.recognized?unique.find(x=>x.result.recognized&&x.result.candidate&&r.candidate&&x.result.candidate===r.candidate&&x.result.region===r.region):null;
+  const duplicate=r.recognized?unique.find(x=>x.result.recognized&&n(x.text)===n(item.text)):null;
   if(duplicate){duplicate.duplicateTexts.push(item.text);continue;}
   unique.push({...item,duplicateTexts:[]});
  }
  const unresolved=unique.some(x=>!x.result.recognized||!x.result.candidate||x.result.percent===null);
  const surgery=unique.filter(x=>String(x.result.region||"").startsWith("surgery"));
  const nonSurgery=unique.filter(x=>!String(x.result.region||"").startsWith("surgery"));
- const samePoint=nonSurgery.some((x,i)=>nonSurgery.slice(i+1).some(y=>x.result.candidate?.slice(0,2)===y.result.candidate?.slice(0,2)));
+ const pointNumber=code=>{const m=String(code||"").match(/^(\d+(?:\(\d+\))?)/);return m?m[1]:null;};
+ const samePoint=nonSurgery.some((x,i)=>nonSurgery.slice(i+1).some(y=>pointNumber(x.result.candidate)&&pointNumber(x.result.candidate)===pointNumber(y.result.candidate)));
  const surgeryOverlap=surgery.length>0&&nonSurgery.length>0;
  let sumStatus="not_confirmed", sumReason="Нужна экспертная проверка: установите, что это самостоятельные повреждения разного характера и локализации, предусмотренные разными пунктами приложения.";
  let candidateTotal=null;
