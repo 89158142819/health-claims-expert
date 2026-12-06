@@ -363,9 +363,9 @@ function classifySoftTissue(t){
  if(burn){
   if(face&&body)return out("soft_tissue_burn","Ожог / отморожение нескольких зон",null,null,"Лицевая и иная зоны указаны одновременно; площадь каждой зоны должна быть определена отдельно.",["Какова площадь лица/шеи отдельно и остальных участков отдельно?"]);
   const dm=t.match(/(?:ожог|обморож)[а-яё-]*.{0,35}?(iii\s*[-–]\s*iv|i\s*[-–]\s*ii|3\s*[-–]\s*4|1\s*[-–]\s*2|iv|iii|ii|i|[1-4])\s*(?:степен)/);
-  const d=dm?dm[1].replace(/\s/g,""):"", high=/^(?:iii|iv|3|4)$/.test(d), fourth=/^(?:iv|4)$/.test(d), low=/^(?:i|ii|1|2)$/.test(d);
+  const d=dm?dm[1].replace(/\s/g,""):"", mixed=/^(?:iii[-–]iv|3[-–]4)$/.test(d), high=/^(?:iii|iv|3|4|iii[-–]iv|3[-–]4)$/.test(d), fourth=/^(?:iv|4)$/.test(d), low=/^(?:i|ii|1|2)$/.test(d);
   const am=t.match(/(\d+(?:[.,]\d+)?)\s*(?:%|процент(?:а|ов)?\s*(?:поверхност|п\.\s*тела)?)/), area=am?Number(am[1].replace(",",".")):null;
-  if((!high&&!low)||area===null||(!face&&!body))return out("soft_tissue_burn","Ожог / отморожение",null,null,"Для пунктов 36–39 нужны степень, площадь в процентах поверхности тела и анатомическая зона.",["Какая степень ожога/отморожения?","Какова площадь в процентах поверхности тела?","Поражены лицо/шея или волосистая часть головы/туловище/конечности?"]);
+  if(mixed)return out("soft_tissue_burn","Ожог / отморожение III–IV степени",null,null,"Указан диапазон III–IV степени без уточнения фактической степени. Для выбора подпункта требуется точная степень.",["Уточните, установлена III или IV степень?"]);\n  if((!high&&!low)||area===null||(!face&&!body))return out("soft_tissue_burn","Ожог / отморожение",null,null,"Для пунктов 36–39 нужны степень, площадь в процентах поверхности тела и анатомическая зона.",["Какая степень ожога/отморожения?","Какова площадь в процентах поверхности тела?","Поражены лицо/шея или волосистая часть головы/туловище/конечности?"]);
   if(face&&low)return area>=1?out("soft_tissue_burn","Ожог / отморожение лица I–II степени","38",3,"Кандидат по пункту 38: площадь не менее 1% поверхности тела.",q):out("soft_tissue_burn","Ожог / отморожение лица I–II степени",null,null,"Пункт 38 применяется при площади от 1% поверхности тела.",q);
   if(face&&high)return burnBand(area,fourth,"39","Ожог / отморожение лица III–IV степени",q);
   if(body&&low){if(area>=3&&area<=5)return out("soft_tissue_burn","Ожог / отморожение I–II степени","36а",5,"Кандидат по пункту 36а: 3–5% поверхности тела.",q);if(area>5&&area<=10)return out("soft_tissue_burn","Ожог / отморожение I–II степени","36б",10,"Кандидат по пункту 36б: свыше 5 до 10%.",q);if(area>10)return out("soft_tissue_burn","Ожог / отморожение I–II степени","36в",15,"Кандидат по пункту 36в: свыше 10%.",q);return out("soft_tissue_burn","Ожог / отморожение I–II степени",null,null,"Пункт 36 начинается с площади 3% поверхности тела.",q);}
@@ -385,7 +385,7 @@ function classifySoftTissue(t){
 function burnBand(area,fourth,point,label,q){
  let code=null,pct=null;
  if(fourth&&area>=0.25&&area<=1){code=point+"а";pct=10;}
- else if(area>=1&&area<=2){code=point+"а";pct=10;}
+ else if(!fourth&&area>=1&&area<=2){code=point+"а";pct=10;}
  else if(area>2&&area<=4){code=point+"б";pct=15;}
  else if(area>4&&area<=6){code=point+"в";pct=20;}
  else if(area>6&&area<=10){code=point+"г";pct=30;}
