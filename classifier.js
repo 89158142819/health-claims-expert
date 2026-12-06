@@ -258,8 +258,7 @@ return{recognized:false,reason:"Не удалось определить обл�
 function analyzeCombinedInjuries(input){
  const raw=String(input||"").trim();
  if(!raw)return{recognized:false,injuries:[],sumStatus:"not_assessed",reason:"Введите описание повреждений."};
- const chunks=raw.split(/;|
-|[•▪]/).map(x=>x.trim()).filter(Boolean);
+ const chunks=raw.split(/;|\n|[•▪]/).map(x=>x.trim()).filter(Boolean);
  const segments=chunks.length>1?chunks:[raw];
  const parsed=segments.map(text=>{const r=classifyInjury(text);return{text,result:r&&r.recognized?r:{recognized:false,label:"Не распознано",candidate:null,percent:null,reason:r?.reason||"Фрагмент не удалось отнести к поддерживаемой категории травм. Требуется ручная проверка."}};});
  if(!parsed.length)return{recognized:false,injuries:[],sumStatus:"not_assessed",reason:"Не удалось выделить повреждения."};
