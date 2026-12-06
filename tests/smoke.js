@@ -143,3 +143,14 @@ assert.equal(classifyInjury("Травматическое повреждение
 assert.equal(classifyInjury("Повреждение сонной артерии").percent,null,"major vessel injury without documented late outcome remains unresolved");
 assert.equal(classifyInjury("Разрыв почки").percent,null,"renal injury without exact injury type remains unresolved");
 console.log("Passed cardiovascular, digestive and urinary/reproductive classifier tests.\n");
+
+const additionalInternalCases=[
+ ["Ушиб почки","32а",5],
+ ["Повреждение брюшной полости, лапаротомия","30в",7],
+ ["Повреждение мочевого пузыря, операция на наружных половых органах","34б",5],
+ ["Прерывание беременности вследствие травмы при сроке 10 недель","35а",30],
+ ["Прерывание беременности вследствие травмы при сроке 20 недель","35б",50]
+];
+for(const [input,code,pct] of additionalInternalCases){const r=classifyInjury(input);assert.equal(r.candidate,code,input);assert.equal(r.percent,pct,input);}
+assert.equal(classifyInjury("Прерывание беременности вследствие травмы").percent,null,"pregnancy termination without gestational age remains unresolved");
+console.log("Passed additional abdominal, renal, genital surgery and pregnancy tests.\n");
