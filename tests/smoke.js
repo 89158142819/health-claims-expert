@@ -216,7 +216,7 @@ assert.equal(unknownMixedComma.injuries.length,2,"unrecognized comma-separated t
 assert.equal(unknownMixedComma.sumStatus,"blocked","unrecognized comma-separated fragment blocks summation");
 console.log("Passed comma-separated, numbered-list and unresolved-fragment regression tests.");
 
-const bulletList=analyzeCombinedInjuries("- Перелом диафиза лучевой кости предплечья\n- Перелом одной пястной кости");
+const bulletList=analyzeCombinedInjuries("- Перелом диафиза одной лучевой кости предплечья\n- Перелом одной пястной кости");
 assert.equal(bulletList.injuries.length,2,"dash bullet list entries are separated");
 assert.equal(bulletList.injuries[0].candidate,"54б");
 assert.equal(bulletList.injuries[1].candidate,"56б");
