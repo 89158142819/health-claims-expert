@@ -268,7 +268,8 @@ const musculoskeletalCases=[
  ["Эпифизеолиз ключицы","50б",5],
  ["Перелом ключицы, разрыв одного сочленения с вывихом ключицы","50в",7],
  ["Перелом двух костей: ключицы и лопатки","50г",12],
- ["Двойной перелом ключицы","50г",12]
+ ["Двойной перелом ключицы","50г",12],
+ ["Перелом ключицы и разрыв двух сочленений","50г",12]
 ];
 for(const [input,code,pct] of musculoskeletalCases){const r=classifyInjury(input);assert.equal(r.candidate,code,input);assert.equal(r.percent,pct,input);}
 assert.equal(classifyInjury("Частичный разрыв ахиллова сухожилия, операция").percent,null,"partial tendon tear must not qualify under point 44");
@@ -278,4 +279,6 @@ assert.equal(classifyInjury("Полный разрыв одной мышцы с�
 assert.equal(classifyInjury("Полный разрыв трех мышц стопы, показано оперативное лечение").candidate,null,"three foot muscles must not be classified as three tendons");
 assert.equal(classifyInjury("Полный разрыв трех сухожилий стопы, показано оперативное лечение").candidate,"44г","three foot tendons qualify under point 44г");
 assert.equal(classifyInjury("Перелом ключицы").percent,null,"isolated clavicle fracture requires correct point 50 subtype facts");
+assert.equal(classifyInjury("Перелом ключицы и вывих пальца кисти").candidate,null,"a dislocation of another body part must not complete point 50г");
+assert.equal(classifyInjury("Перелом ключицы и повреждение двух сочленений без разрыва").candidate,null,"point 50г requires rupture of two articulations");
 console.log("Passed points 44 and 50 muscle/tendon and clavicle/scapula tests.");
