@@ -13,6 +13,6 @@ const surgeryPair=analyzeCombinedInjuries("Перелом одной лучев�
 assert.equal(surgeryPair.sumStatus,"manual_review","surgery is not automatically added to its injury");
 const unresolved=analyzeCombinedInjuries("Перелом плечевой кости, локализация не указана; перелом одной пястной кости");
 assert.equal(unresolved.sumStatus,"blocked","unresolved injury blocks summation");
-const samePoint=analyzeCombinedInjuries("Перелом одной лучевой кости диафиза предплечья; Перелом диафиза обеих костей предплечья");
+const samePoint=analyzeCombinedInjuries("Перелом одной лучевой кости диафиза предплечья; Перелом диафиза лучевой и локтевой костей предплечья");
 assert.equal(samePoint.sumStatus,"blocked","same normative point cannot be auto-summed");
 console.log("Passed combined-injury safeguards.");
