@@ -16,3 +16,26 @@ assert.equal(unresolved.sumStatus,"blocked","unresolved injury blocks summation"
 const samePoint=analyzeCombinedInjuries("Перелом одной лучевой кости диафиза предплечья; Перелом диафиза лучевой и локтевой костей предплечья");
 assert.equal(samePoint.sumStatus,"blocked","same normative point cannot be auto-summed");
 console.log("Passed combined-injury safeguards.");
+
+const lowerCases=[
+ ["Перелом одной кости таза","59г",7],
+ ["Перелом шейки бедренной кости","59д",10],
+ ["Перелом диафиза бедренной кости","60б",10],
+ ["Перелом надколенника","61г",7],
+ ["Перелом большеберцовой кости голени","62б",12],
+ ["Перелом обеих костей голени","62в",15],
+ ["Перелом малоберцовой кости голени","62а",4],
+ ["Перелом наружной лодыжки","63б",5],
+ ["Перелом таранной кости стопы","63е",8],
+ ["Перелом пяточной кости","63ж",10],
+ ["Перелом одной плюсневой кости","64б",5],
+ ["Переломы двух плюсневых костей","64в",7]
+];
+for(const [input,code,pct] of lowerCases){const r=classifyInjury(input);assert.equal(r.candidate,code,input);assert.equal(r.percent,pct,input);}
+console.log("Passed lower-limb classifier tests.");
+const unknownMixed=analyzeCombinedInjuries("Перелом одной лучевой кости диафиза предплечья; повреждение неустановленной области тела");
+assert.equal(unknownMixed.sumStatus,"blocked","unrecognized injury must block summation");
+assert.equal(unknownMixed.injuries.length,2,"unrecognized text must remain visible");
+const lowerMulti=analyzeCombinedInjuries("Перелом шейки бедренной кости; Перелом наружной лодыжки");
+assert.equal(lowerMulti.sumStatus,"conditional");
+assert.equal(lowerMulti.candidateTotal,15);
