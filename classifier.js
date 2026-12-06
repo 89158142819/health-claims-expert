@@ -433,7 +433,7 @@ return{recognized:false,reason:"Не удалось определить обл�
 function analyzeCombinedInjuries(input){
  const raw=String(input||"").trim();
  if(!raw)return{recognized:false,injuries:[],sumStatus:"not_assessed",reason:"Введите описание повреждений."};
- const chunks=raw.split(/;|\n|[•▪]|[!?]+|(?<!\d)\.(?!\d)(?=\s|$)/).map(x=>x.trim()).filter(Boolean);
+ const chunks=raw.split(/;|\n|[•▪]|[!?]+|(?<!\d)\.(?!\d)(?=\s|$)|,\s*(?=(?:перелом(?:ы|а)?\s|ушиб\s|вывих\s|разрыв\s|поврежден\w*\s|повреждение\s|рана\s|ожог\s|обморож\w*\s|ампутац\w*\s|сотрясен\w*\s|отрыв\s))/i).map(x=>x.trim()).filter(Boolean);
  const segments=chunks.length>1?chunks:[raw];
  const parsed=segments.map(text=>{const r=classifyInjury(text);return{text,result:r&&r.recognized?r:{recognized:false,label:"Не распознано",candidate:null,percent:null,reason:r?.reason||"Фрагмент не удалось отнести к поддерживаемой категории травм. Требуется ручная проверка."}};});
  if(!parsed.length)return{recognized:false,injuries:[],sumStatus:"not_assessed",reason:"Не удалось выделить повреждения."};
@@ -454,7 +454,7 @@ function analyzeCombinedInjuries(input){
  let candidateTotal=null;
  if(unresolved){sumStatus="blocked";sumReason="Есть нераспознанное повреждение или не подтверждённый подпункт. Суммирование заблокировано до экспертной проверки всех фрагментов."; }
  else if(unique.length===1&&!unresolved){sumStatus="single_injury";sumReason="Выделено одно повреждение; суммирование не требуется.";}
- else if(unresolved){sumStatus="blocked";sumReason="Есть повреждение без надёжно выбранного подпункта. Суммирование не рассчитывается.";}
+
  else if(samePoint){sumStatus="blocked";sumReason="Несколько описаний относятся к одному пункту приложения или одной нормативной зоне. Автоматическое сложение запрещено.";}
  else if(surgeryOverlap){sumStatus="manual_review";sumReason="Операция может быть способом лечения уже учтённой травмы. Нельзя автоматически прибавлять норматив за операцию (пункт 57 или 65) к нормативу за травму без проверки самостоятельности повреждения и условий соответствующего пункта.";}
  else if(nonSurgery.length>1){sumStatus="conditional";candidateTotal=nonSurgery.reduce((s,x)=>s+x.result.percent,0);sumReason="Обнаружены кандидаты по разным пунктам. Пункт 3 Правил допускает суммирование повреждений разного характера и локализации, если каждое самостоятельное повреждение подтверждено и подпадает под отдельный пункт. Это условная сумма нормативов, не решение о выплате.";}
