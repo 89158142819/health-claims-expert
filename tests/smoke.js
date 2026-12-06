@@ -164,7 +164,7 @@ assert.equal(reported.injuries[0].region,"humerus_epiphysis");
 assert.equal(reported.injuries[1].candidate,"59г","acetabular fracture must be recognized as a pelvic bone fracture");
 assert.equal(reported.injuries[1].percent,7);
 assert.equal(reported.injuries[2].candidate,"43","cheek soft-tissue contusion must be classified under point 43");
-assert.equal(reported.injuries[2].percent,0.1);
+assert.equal(reported.injuries[2].percent,0.05);
 assert.equal(reported.sumStatus,"blocked","unresolved humeral epiphysis must block combined calculation");
 console.log("Passed reported multi-injury diagnosis regression test.");
 
@@ -221,3 +221,34 @@ assert.equal(bulletList.injuries.length,2,"dash bullet list entries are separate
 assert.equal(bulletList.injuries[0].candidate,"54б");
 assert.equal(bulletList.injuries[1].candidate,"56б");
 console.log("Passed dash-bullet list regression test.");
+
+const softCases=[
+["Ожог I степени туловища площадью 3% поверхности тела","36а",5],
+["Ожог II степени туловища площадью 7% поверхности тела","36б",10],
+["Обморожение I степени конечностей площадью 12% поверхности тела","36в",15],
+["Ожог III степени туловища площадью 1.5% поверхности тела","37а",10],
+["Ожог IV степени конечности площадью 0.5% поверхности тела","37а",10],
+["Ожог III степени туловища площадью 3% поверхности тела","37б",15],
+["Ожог III степени туловища площадью 5% поверхности тела","37в",20],
+["Ожог III степени туловища площадью 8% поверхности тела","37г",30],
+["Ожог III степени туловища площадью 12% поверхности тела","37д",40],
+["Ожог II степени лица площадью 1% поверхности тела","38",3],
+["Ожог III степени лица площадью 1.5% поверхности тела","39а",10],
+["Ожог IV степени лица площадью 0.5% поверхности тела","39а",10],
+["Ожог III степени лица площадью 3% поверхности тела","39б",15],
+["Ожог III степени лица площадью 5% поверхности тела","39в",20],
+["Ожог III степени лица площадью 8% поверхности тела","39г",30],
+["Ожог III степени лица площадью 12% поверхности тела","39д",40],
+["Ранение мягких тканей туловища с образованием рубца общей площадью 8 кв. см","40а",5],
+["Разрыв мягких тканей конечности с образованием рубцов общей площадью 15 кв. см","40б",10],
+["Ранение мягких тканей туловища с образованием рубца общей площадью 30 кв. см","40в",25],
+["Ранение мягких тканей конечности с образованием рубца общей площадью 60 кв. см","40г",50],
+["Ушиб печени","43(1)",5],
+["Ушиб мягких тканей правой щеки","43",0.05]
+];
+for(const [input,code,pct] of softCases){const r=classifyInjury(input);assert.equal(r.candidate,code,input);assert.equal(r.percent,pct,input);}
+assert.equal(classifyInjury("Ожог туловища").percent,null);
+assert.equal(classifyInjury("Ожог I степени туловища площадью 2% поверхности тела").percent,null);
+assert.equal(classifyInjury("Ожог IV степени туловища площадью 0.2% поверхности тела").percent,null);
+assert.equal(classifyInjury("Рубец туловища").percent,null);
+console.log("Passed burns, frostbite, scars, internal-organ contusion and soft-tissue tests.");
