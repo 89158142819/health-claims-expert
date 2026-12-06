@@ -119,3 +119,27 @@ assert.equal(classifyInjury("Потеря 4 зубов, пораженных к�
 assert.equal(classifyInjury("Рубец лица").percent,null,"facial scar without area must remain unresolved");
 assert.equal(classifyInjury("Снижение остроты зрения").percent,null,"vision loss without required follow-up data remains unresolved");
 console.log("Passed eye, hearing and maxillofacial classifier tests.");
+
+const internalCases=[
+ ["Повреждение сонной артерии, отсутствие сосудистой недостаточности","25а",15],
+ ["Повреждение бедренной артерии на уровне бедра, сосудистой недостаточности нет","24а-10",10],
+ ["Повреждение лучевой артерии на уровне предплечья, сосудистой недостаточности нет","24а-5",5],
+ ["Повреждение бедренной артерии, сосудистая недостаточность через 3 месяца","24б",25],
+ ["Потеря части языка более 1 см, менее одной трети","28а",5],
+ ["Потеря одной трети языка","28б",20],
+ ["Травматическое повреждение печени, непрерывное стационарное и амбулаторное лечение 14 дней","29а",5],
+ ["Травматическое повреждение желудка, кишечника и селезёнки","29б",10],
+ ["Повреждение кишечника, спаечная болезнь через 3 месяца","29г",25],
+ ["Повреждение селезёнки, удаление селезёнки","29ж",30],
+ ["Подкапсульный разрыв почки","32а",5],
+ ["Острая почечная недостаточность после травмы почки","32б",20],
+ ["Удаление части почки после травмы","32в",30],
+ ["Удаление почки после травмы","32д",45],
+ ["Удаление одного яичника после травмы","33а",10],
+ ["Удаление матки после травмы","33в",40]
+];
+for(const [input,code,pct] of internalCases){const r=classifyInjury(input);assert.equal(r.candidate,code,input);assert.equal(r.percent,pct,input);}
+assert.equal(classifyInjury("Травматическое повреждение печени").percent,null,"digestive injury without organ count/treatment duration remains unresolved");
+assert.equal(classifyInjury("Повреждение сонной артерии").percent,null,"major vessel injury without documented late outcome remains unresolved");
+assert.equal(classifyInjury("Разрыв почки").percent,null,"renal injury without exact injury type remains unresolved");
+console.log("Passed cardiovascular, digestive and urinary/reproductive classifier tests.\n");
