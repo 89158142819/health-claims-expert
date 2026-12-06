@@ -48,3 +48,32 @@ assert.equal(amputationLower.candidate,"66з");
 assert.equal(amputationLower.percent,30);
 const lowerOperationPair=analyzeCombinedInjuries("Перелом шейки бедренной кости; Эндопротезирование тазобедренного сустава");
 assert.equal(lowerOperationPair.sumStatus,"manual_review","lower-limb surgery must not be added automatically");
+
+const headSpineChestCases=[
+ ["Перелом свода черепа","1б",15],
+ ["Перелом основания черепа","1в",20],
+ ["Открытый перелом костей черепа","2",7],
+ ["Сотрясение головного мозга, непрерывное лечение 10 дней","3а-10",3],
+ ["Сотрясение головного мозга, амбулаторное лечение 28 дней, стационарное 7 дней","3а-28",5],
+ ["Ушиб головного мозга, непрерывное лечение 14 дней","3б-14",7],
+ ["Сдавление головного мозга эпидуральной гематомой","3в",20],
+ ["Полный перерыв спинного мозга","4г",75],
+ ["Сдавление спинного мозга","4в",25],
+ ["Оперативное вмешательство на позвоночнике после травмы","5",10],
+ ["Перелом двух позвонков","45в",20],
+ ["Перелом крестца","48",10],
+ ["Перелом копчика","49б",7],
+ ["Перелом грудины","21а",7],
+ ["Перелом хрящевой части ребер","21б",2],
+ ["Перелом 2 ребер костного отдела","21в",4],
+ ["Перелом 4 ребер костного отдела","21г",8],
+ ["Проникающее ранение грудной клетки в плевральную полость","20",5],
+ ["Повреждение легкого с пневмотораксом","19а",7],
+ ["Удаление части легкого","19б",40],
+ ["Торакотомия по поводу травмы без повреждения внутренних органов","22а",5]
+];
+for(const [input,code,pct] of headSpineChestCases){const r=classifyInjury(input);assert.equal(r.candidate,code,input);assert.equal(r.percent,pct,input);}
+assert.equal(classifyInjury("Сотрясение головного мозга").percent,null,"concussion without treatment duration must not receive a percentage");
+assert.equal(classifyInjury("Перелом позвонка").percent,null,"vertebra count must be clarified");
+assert.equal(classifyInjury("Перелом ребер").percent,null,"rib count must be clarified");
+console.log("Passed head, spine and chest classifier tests.");
