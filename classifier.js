@@ -153,7 +153,7 @@ function analyzeCombinedInjuries(input){
  if(!raw)return{recognized:false,injuries:[],sumStatus:"not_assessed",reason:"Введите описание повреждений."};
  const chunks=raw.split(/;|\n|[•▪]/).map(x=>x.trim()).filter(Boolean);
  const segments=chunks.length>1?chunks:[raw];
- const parsed=segments.map(text=>({text,result:classifyInjury(text)||{recognized:false,label:"Не распознано",candidate:null,percent:null,reason:"Фрагмент не удалось отнести к поддерживаемой категории травм. Требуется ручная проверка."}}));
+ const parsed=segments.map(text=>{const r=classifyInjury(text);return{text,result:r&&r.recognized?r:{recognized:false,label:"Не распознано",candidate:null,percent:null,reason:r?.reason||"Фрагмент не удалось отнести к поддерживаемой категории травм. Требуется ручная проверка."}};});
  if(!parsed.length)return{recognized:false,injuries:[],sumStatus:"not_assessed",reason:"Не удалось выделить повреждения."};
  const unique=[];
  for(const item of parsed){
@@ -164,7 +164,7 @@ function analyzeCombinedInjuries(input){
  }
  const unresolved=unique.some(x=>!x.result.recognized||!x.result.candidate||x.result.percent===null);
  const surgery=unique.filter(x=>String(x.result.region||"").startsWith("surgery"));
- const nonSurgery=unique.filter(x=>x.result.region!=="surgery");
+ const nonSurgery=unique.filter(x=>!String(x.result.region||"").startsWith("surgery"));
  const samePoint=nonSurgery.some((x,i)=>nonSurgery.slice(i+1).some(y=>x.result.candidate?.slice(0,2)===y.result.candidate?.slice(0,2)));
  const surgeryOverlap=surgery.length>0&&nonSurgery.length>0;
  let sumStatus="not_confirmed", sumReason="Нужна экспертная проверка: установите, что это самостоятельные повреждения разного характера и локализации, предусмотренные разными пунктами приложения.";
