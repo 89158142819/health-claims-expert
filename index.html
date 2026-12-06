@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="Экспертный помощник по медицинской квалификации травм и проверке нормативов постановления Правительства РФ № 1164.">
+  <title>Эксперт по урегулированию убытков</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="На главную">
+      <span class="brand-mark">Э</span>
+      <span><strong>Эксперт по здоровью</strong><small>Помощник по квалификации травм</small></span>
+    </a>
+    <span class="version">Пилот · модуль 01</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">ИНСТРУМЕНТ СОТРУДНИКА</div>
+      <h1>Анализ медицинского диагноза</h1>
+      <p>Введите формулировку из медицинского протокола. Система выделит известные признаки, покажет возможные нормативные направления и запросит недостающие сведения.</p>
+    </section>
+
+    <section class="workspace">
+      <form id="analysis-form" class="panel input-panel">
+        <label for="diagnosis">Медицинский диагноз или фрагмент протокола</label>
+        <textarea id="diagnosis" rows="5" placeholder="Например: закрытый перелом плечевой кости со смещением отломков" required></textarea>
+        <div class="form-hint">Можно вставить несколько предложений из протокола. Не вводите ФИО, адреса, номера полисов и другие персональные данные.</div>
+        <button class="primary" type="submit">Проанализировать</button>
+        <button class="secondary" id="example-button" type="button">Загрузить пример: локализация не указана</button>
+      </form>
+
+      <section id="result" class="panel result-panel" aria-live="polite">
+        <div class="empty-state">
+          <div class="empty-icon">⌕</div>
+          <h2>Ожидается диагноз</h2>
+          <p>После анализа здесь появится медицинская интерпретация, список уточнений и ссылки на нормативные положения.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="notice">
+      <strong>Важно</strong>
+      <p>Пилотная версия не заменяет решение уполномоченного специалиста. Она использует ограниченный набор проверяемых правил для травм верхней конечности. Если данных недостаточно или формулировка неоднозначна, процент выплаты не рассчитывается.</p>
+    </section>
+
+    <section class="module-info">
+      <h2>Область пилотного модуля</h2>
+      <div class="module-grid">
+        <article><span>01</span><strong>Плечевая кость</strong><small>Пункты 51–53 приложения</small></article>
+        <article><span>02</span><strong>Предплечье</strong><small>Пункты 53–55 приложения</small></article>
+        <article><span>03</span><strong>Запястье и кисть</strong><small>Пункты 55–56 приложения</small></article>
+        <article><span>04</span><strong>Оперативное лечение</strong><small>Отдельная проверка пункта 57</small></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Рабочий прототип · нормативные данные требуют контроля редакции</span>
+    <a href="https://www.consultant.ru/document/cons_doc_LAW_137895/" target="_blank" rel="noopener">Постановление № 1164 ↗</a>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
