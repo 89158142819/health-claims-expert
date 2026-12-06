@@ -35,12 +35,14 @@ function classify(text){
   const humerus = /плечев(ой|ую|ой кост|ой кости)|плеча|больш(ого|ой) бугор|мыщелк(а|ов)? плеч|надмыщелк/.test(t);
   if(!humerus) return {recognized:false,original:text};
   let region = "unknown";
-  if(/больш(ого|ой) бугор|анатомическ(ой|ая) шейк|суставн(ой|ого) отрост|лопатк.*плеч|вывих плеча/.test(t)) region="shoulder";
+  // A named middle-third/diaphyseal fracture is the clearest point-52 pathway.
   if(/диафиз|средн(ей|яя) трети|средн(яя|ей) треть/.test(t)) region="shaft";
-  if(/мыщелк|надмыщелк|локтев(ой|ого) сустав|нижн(ей|яя) трети|нижн(яя|ей) треть/.test(t)) region="elbow";
-  if(/верхн(ей|яя) трети|верхн(яя|ей) треть|проксимальн(ый|ого) отдел|хирургическ(ой|ая) шейк/.test(t)) region="shoulder";
+  // Condylar fractures are within the elbow-joint range in point 53.
+  if(/мыщелк|надмыщелк|локтев(ой|ого) сустав/.test(t)) region="elbow";
+  // Proximal and distal wording alone is not enough to distinguish points 51/52/53.
+  // Keep it unresolved until the report identifies the exact landmark.
   const multiple = /двойн|тройн|множествен|многооскольчат|многофрагмент/.test(t);
-  const isolatedTubercle = /изолированн.*перелом.*больш(ого|ой) бугор|перелом.*больш(ого|ой) бугор/.test(t);
+  const isolatedTubercle = /изолированн.{0,30}перелом.{0,30}больш(ого|ой) бугор|изолированн.{0,30}больш(ого|ой) бугор/.test(t);
   const condyleOne = /одн(ого|ого из|ого мыщелка)|один мыщелок|перелом.*мыщелк/.test(t) && !/обоих мыщелк|двух мыщелк/.test(t);
   const bothCondyles = /обоих мыщелк|двух мыщелк|двумя мыщелками/.test(t);
   return {recognized:true,original:text,fracture,region,multiple,isolatedTubercle,condyleOne,bothCondyles,
