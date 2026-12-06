@@ -401,6 +401,7 @@ const fracture=h(t,/(перелом|эпифизеолиз|отрыв костн
 const both=h(t,/(обеих\s+кост|двух\s+кост.{0,20}предплеч|лучев.{0,20}и\s+локтев.{0,20}кост|локтев.{0,20}и\s+лучев.{0,20}кост)/),one=h(t,/(одн(?:ой|а|у)\s+(?:[а-я-]+\s+){0,2}кост|1\s+кост|одиночн.{0,20}перелом)/);
 const cm=t.match(/(?:перелом(?:ы|а)?\s*)?(2|двух|две|3|трех|три|4|четырех|четыре)\s+(?:и\s+более\s+)?(?:пястн.{0,12}кост|кост|фаланг)/), count=cm?({"2":2,"двух":2,"две":2,"3":3,"трех":3,"три":3,"4":4,"четырех":4,"четыре":4}[cm[1]]):null;
 const wristDislocation=h(t,/переломовывих.{0,20}кист|кист.{0,20}переломовывих/), distal=h(t,/(дистальн.{0,25}(?:метафиз|отдел).{0,25}(?:лучев|локтев)|метафиз.{0,25}(?:лучев|локтев)|лучезапястн.{0,15}сустав|област.{0,15}запяст)/), q=["Указана ли точная анатомическая локализация в заключении?","Есть ли сочетанные повреждения, вывихи или переломовывих?","Подтверждены ли сведения первичными медицинскими документами?"]; 
+const eyeEarFace=classifyEyeEarFace(t);if(eyeEarFace)return eyeEarFace;
 // Points 44 and 50: conservative classification with all mandatory criteria.
 const muscleTendon=/(мышц|сухожил|ахилл|бицепс|трицепс|ротаторн.{0,12}манжет)/.test(t);
 if(muscleTendon&&/(разрыв|поврежден|повреждение)/.test(t)){
@@ -450,7 +451,7 @@ if(clavicleScapula&&!/(суставн.{0,20}отрост.{0,20}лопат|сус
  if(disloc&&/ключиц/.test(t))return out("clavicle_scapula","Вывих / подвывих ключицы",null,null,"Для пункта 50 необходимо уточнить, сопровождается ли вывих разрывом сочленения или другими повреждениями.",["Есть ли перелом ключицы/лопатки?","Сколько сочленений повреждено?"]);
  if(fracture)return out("clavicle_scapula","Перелом ключицы/лопатки",null,null,"Пункт 50 различает отрыв фрагмента, эпифизеолиз и сочетанные повреждения. Недостаточно данных для подпункта.",["Это изолированный отрыв фрагмента, эпифизеолиз или полный перелом?","Есть ли повреждения сочленений или вывих ключицы?"]);
 }
-const eyeEarFace=classifyEyeEarFace(t);if(eyeEarFace)return eyeEarFace;const soft=classifySoftTissue(t);if(soft)return soft;const headSpineChest=classifyHeadSpineChest(t);if(headSpineChest)return headSpineChest;const internal=classifyInternalSystems(t);if(internal)return internal;
+const soft=classifySoftTissue(t);if(soft)return soft;const headSpineChest=classifyHeadSpineChest(t);if(headSpineChest)return headSpineChest;const internal=classifyInternalSystems(t);if(internal)return internal;
 if(h(t,/(ампутац|утрат.{0,25}(?:пальц|кист|конечност|фаланг)|потер.{0,25}(?:фаланг|пальц|кист|конечност))/)){
  if(h(t,/(стоп|нижн.{0,20}конечност|голеностоп|пальц.{0,12}стоп)/)){
   if(h(t,/част.{0,20}ногтев.{0,15}фаланг.{0,20}(?:1-го|первого)/)&&h(t,/дефект.{0,15}кост/))return out("amputation_lower","Частичная потеря ногтевой фаланги первого пальца стопы","66а",2,"Кандидат по пункту 66а.",["Подтверждён ли дефект кости?"]);
