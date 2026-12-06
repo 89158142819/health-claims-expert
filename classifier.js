@@ -52,5 +52,34 @@ if(elbow){if(h(t,/обоих.{0,15}мыщелк|двух.{0,15}мыщелк/))re
 if(shoulder||humerus){if(h(t,/изолированн.{0,40}перелом.{0,30}больш.{0,15}бугор/))return out("shoulder","Плечевой сустав","51в",5,"Предварительный кандидат: изолированный перелом большого бугорка.",q);if(shaft&&fracture)return multi(t)?out("humerus","Диафиз плечевой кости","52в",15,"Кандидат по сноске 10; подтвердите полные непересекающиеся линии.",q):out("humerus","Диафиз плечевой кости","52б",10,"Предварительный кандидат: перелом диафиза плечевой кости.",q);return out("shoulder","Плечевой сустав / плечевая кость",null,null,"Область плеча распознана, но анатомическая зона или комбинация повреждений не установлена.",["Повреждён плечевой сустав, диафиз плечевой кости или локтевой сустав?","Есть ли вывих, перелом лопатки или сочетанные повреждения?"]);}
 return{recognized:false,reason:"Не удалось определить область повреждения. Уточните анатомическую локализацию и характер травмы."};
 }
-const api={classifyInjury};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.InjuryClassifier=api;
+
+function analyzeCombinedInjuries(input){
+ const raw=String(input||"").trim();
+ if(!raw)return{recognized:false,injuries:[],sumStatus:"not_assessed",reason:"Введите описание повреждений."};
+ const chunks=raw.split(/(?:\\r?\\n|;|\\s+[•▪]\s+)/).map(x=>x.trim()).filter(Boolean);
+ const segments=chunks.length>1?chunks:[raw];
+ const parsed=segments.map(text=>({text,result:classifyInjury(text)})).filter(x=>x.result&&x.result.recognized);
+ if(!parsed.length)return{recognized:false,injuries:[],sumStatus:"not_assessed",reason:"Не удалось выделить повреждения."};
+ const unique=[];
+ for(const item of parsed){
+  const r=item.result;
+  const duplicate=unique.find(x=>x.result.candidate&&r.candidate&&x.result.candidate===r.candidate&&x.result.region===r.region);
+  if(duplicate){duplicate.duplicateTexts.push(item.text);continue;}
+  unique.push({...item,duplicateTexts:[]});
+ }
+ const unresolved=unique.some(x=>!x.result.candidate||x.result.percent===null);
+ const surgery=unique.filter(x=>x.result.region==="surgery");
+ const nonSurgery=unique.filter(x=>x.result.region!=="surgery");
+ const samePoint=nonSurgery.some((x,i)=>nonSurgery.slice(i+1).some(y=>x.result.candidate?.slice(0,2)===y.result.candidate?.slice(0,2)));
+ const surgeryOverlap=surgery.length>0&&nonSurgery.length>0;
+ let sumStatus="not_confirmed", sumReason="Нужна экспертная проверка: установите, что это самостоятельные повреждения разного характера и локализации, предусмотренные разными пунктами приложения.";
+ let candidateTotal=null;
+ if(unique.length===1&&!unresolved){sumStatus="single_injury";sumReason="Выделено одно повреждение; суммирование не требуется.";}
+ else if(unresolved){sumStatus="blocked";sumReason="Есть повреждение без надёжно выбранного подпункта. Суммирование не рассчитывается.";}
+ else if(samePoint){sumStatus="blocked";sumReason="Несколько описаний относятся к одному пункту приложения или одной нормативной зоне. Автоматическое сложение запрещено.";}
+ else if(surgeryOverlap){sumStatus="manual_review";sumReason="Операция может быть способом лечения уже учтённой травмы. Нельзя автоматически прибавлять пункт 57 к пункту травмы без проверки самостоятельности повреждения и условий норматива.";}
+ else if(nonSurgery.length>1){sumStatus="conditional";candidateTotal=nonSurgery.reduce((s,x)=>s+x.result.percent,0);sumReason="Обнаружены кандидаты по разным пунктам. Пункт 3 Правил допускает суммирование повреждений разного характера и локализации, если каждое самостоятельное повреждение подтверждено и подпадает под отдельный пункт. Это условная сумма нормативов, не решение о выплате.";}
+ return{recognized:true,injuries:unique.map(x=>({text:x.text,...x.result,duplicateTexts:x.duplicateTexts})),sumStatus,candidateTotal,sumReason,insuranceScopeRequired:true};
+}
+const api={classifyInjury,analyzeCombinedInjuries};if(typeof module!=="undefined"&&module.exports)module.exports=api;root.InjuryClassifier=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
