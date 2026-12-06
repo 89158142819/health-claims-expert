@@ -173,7 +173,7 @@ function analyzeCombinedInjuries(input){
  else if(unique.length===1&&!unresolved){sumStatus="single_injury";sumReason="Выделено одно повреждение; суммирование не требуется.";}
  else if(unresolved){sumStatus="blocked";sumReason="Есть повреждение без надёжно выбранного подпункта. Суммирование не рассчитывается.";}
  else if(samePoint){sumStatus="blocked";sumReason="Несколько описаний относятся к одному пункту приложения или одной нормативной зоне. Автоматическое сложение запрещено.";}
- else if(surgeryOverlap){sumStatus="manual_review";sumReason="Операция может быть способом лечения уже учтённой травмы. Нельзя автоматически прибавлять пункт 57 к пункту травмы без проверки самостоятельности повреждения и условий норматива.";}
+ else if(surgeryOverlap){sumStatus="manual_review";sumReason="Операция может быть способом лечения уже учтённой травмы. Нельзя автоматически прибавлять норматив за операцию (пункт 57 или 65) к нормативу за травму без проверки самостоятельности повреждения и условий соответствующего пункта.";}
  else if(nonSurgery.length>1){sumStatus="conditional";candidateTotal=nonSurgery.reduce((s,x)=>s+x.result.percent,0);sumReason="Обнаружены кандидаты по разным пунктам. Пункт 3 Правил допускает суммирование повреждений разного характера и локализации, если каждое самостоятельное повреждение подтверждено и подпадает под отдельный пункт. Это условная сумма нормативов, не решение о выплате.";}
  return{recognized:true,injuries:unique.map(x=>({text:x.text,...x.result,duplicateTexts:x.duplicateTexts})),sumStatus,candidateTotal,sumReason,insuranceScopeRequired:true};
 }
