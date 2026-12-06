@@ -200,11 +200,11 @@ const commaSeparated=analyzeCombinedInjuries("Перелом вертлужно�
 assert.equal(commaSeparated.injuries.length,2,"comma before a new injury type separates independent diagnoses");
 assert.equal(commaSeparated.injuries[0].candidate,"59г");
 assert.equal(commaSeparated.injuries[1].candidate,"43");
-const numbered=analyzeCombinedInjuries("1. Перелом диафиза лучевой кости предплечья\n2. Перелом одной пястной кости");
+const numbered=analyzeCombinedInjuries("1. Перелом диафиза одной лучевой кости предплечья\n2. Перелом одной пястной кости");
 assert.equal(numbered.injuries.length,2,"numbered list entries are separated");
 assert.equal(numbered.injuries[0].candidate,"54б");
 assert.equal(numbered.injuries[1].candidate,"56б");
-const commaFractures=analyzeCombinedInjuries("Перелом диафиза лучевой кости предплечья, перелом вертлужной впадины справа");
+const commaFractures=analyzeCombinedInjuries("Перелом диафиза одной лучевой кости предплечья, перелом вертлужной впадины справа");
 assert.equal(commaFractures.injuries.length,2,"comma separates separately localized fractures");
 assert.equal(commaFractures.injuries[0].candidate,"54б");
 assert.equal(commaFractures.injuries[1].candidate,"59г");
