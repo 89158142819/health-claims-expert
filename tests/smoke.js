@@ -274,5 +274,8 @@ for(const [input,code,pct] of musculoskeletalCases){const r=classifyInjury(input
 assert.equal(classifyInjury("Частичный разрыв ахиллова сухожилия, операция").percent,null,"partial tendon tear must not qualify under point 44");
 assert.equal(classifyInjury("Полный разрыв ахиллова сухожилия стопы").percent,null,"point 44 requires operative indication");
 assert.equal(classifyInjury("Полный разрыв сухожилий стопы, показано оперативное лечение").percent,null,"number of tendons must be established");
+assert.equal(classifyInjury("Полный разрыв одной мышцы стопы, показано оперативное лечение").candidate,null,"point 44 foot subpoints cover tendons, not muscles");
+assert.equal(classifyInjury("Полный разрыв трех мышц стопы, показано оперативное лечение").candidate,null,"three foot muscles must not be classified as three tendons");
+assert.equal(classifyInjury("Полный разрыв трех сухожилий стопы, показано оперативное лечение").candidate,"44г","three foot tendons qualify under point 44г");
 assert.equal(classifyInjury("Перелом ключицы").percent,null,"isolated clavicle fracture requires correct point 50 subtype facts");
 console.log("Passed points 44 and 50 muscle/tendon and clavicle/scapula tests.");
