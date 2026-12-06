@@ -54,11 +54,13 @@ function classify(text){
   const multipleDiaphysealLines =
     /диафиз/.test(t) &&
     /(?:двойн|тройн|две|2\s+линии|три|3\s+линии)/.test(t) &&
-    /(?:непересекающ|полных?\s+(?:поперечн|кос)|линий?\s+полных?\s+перелом)/.test(t);
+    /непересекающ/.test(t) &&
+    /(?:полн.{0,20}(?:поперечн|кос)|(?:поперечн|кос).{0,20}полн)/.test(t);
 
   return {
     recognized:true, original:text, fracture, region, isolatedTubercle,
     bothCondyles, oneCondyle, multipleDiaphysealLines,
+    habitualDislocation:/привычн.{0,20}вывих плеча/.test(t),
     comminuted:/многооскольчат|оскольчат/.test(t),
     displacement:/со смещен/.test(t) ? "Указано смещение" : "Смещение не указано"
   };
@@ -93,7 +95,9 @@ function analyze(text){
     '<div class="fact"><small>Смещение</small><strong>'+esc(data.displacement)+'</strong></div></div>';
 
   let body = '<div class="section-title">Нормативные положения для проверки</div>';
-  if(data.region === "unknown"){
+  if(data.habitualDislocation){
+    body += '<div class="notice"><strong>Не квалифицировать как страховой случай по пункту 51.</strong><p>Сноска 9 к приложению № 1164 прямо указывает, что привычный вывих плеча относится к заболеваниям и страховым случаем не является. Проверьте, не описан ли в документе отдельный новый травматический вывих.</p></div>';
+  } else if(data.region === "unknown"){
     body += renderUncertain("Пункт 51","Плечевой сустав: от уровня суставного отростка лопатки до анатомической шейки плеча.")+
       renderUncertain("Пункт 52","Перелом плечевой кости в верхней, средней или нижней трети, кроме повреждений, учтённых пунктами 51 и 53.")+
       renderUncertain("Пункт 53","Локтевой сустав: от надмыщелковой области плеча до уровня шейки лучевой кости.")+
