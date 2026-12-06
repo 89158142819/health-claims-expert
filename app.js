@@ -11,7 +11,7 @@ function analyze(text){
  combined.injuries.forEach((item,i)=>{
   const d=item;
   html+='<div class="rule"><strong>Повреждение '+(i+1)+': '+esc(d.label)+'</strong><div class="facts"><div class="fact"><small>Кандидат</small><strong>'+esc(d.candidate||"Не выбран")+'</strong></div><div class="fact"><small>Норматив</small><strong>'+(d.percent===null?'Не назначен':d.percent+'%')+'</strong></div></div><p>'+esc(d.reason)+'</p>';
-  if(d.candidate&&rules[d.candidate])html+='<strong>'+rules[d.candidate][0]+' · <span class="percent">'+d.percent+'%</span></strong>';
+  if(d.candidate&&rules[d.candidate])html+='<strong>'+rules[d.candidate][0]+(d.percent===null?' · размер определяется по примечанию приложения':' · <span class="percent">'+d.percent+'%</span>')+'</strong>';
   if(d.questions?.length)html+='<div class="question"><h3>Уточнить по повреждению '+(i+1)+'</h3>'+d.questions.map(x=>'<label>'+esc(x)+'</label>').join('')+'</div>';
   if(item.duplicateTexts?.length)html+='<p><strong>Повторные описания:</strong> '+item.duplicateTexts.map(esc).join('; ')+'. Они не посчитаны повторно.</p>';
   html+='</div>';
