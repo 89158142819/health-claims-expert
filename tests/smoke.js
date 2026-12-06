@@ -154,3 +154,16 @@ const additionalInternalCases=[
 for(const [input,code,pct] of additionalInternalCases){const r=classifyInjury(input);assert.equal(r.candidate,code,input);assert.equal(r.percent,pct,input);}
 assert.equal(classifyInjury("Прерывание беременности вследствие травмы").percent,null,"pregnancy termination without gestational age remains unresolved");
 console.log("Passed additional abdominal, renal, genital surgery and pregnancy tests.\n");
+
+
+const reportedDiagnosis="Закрытый перелом эпифиза правой плечевой кости. Перелом вертлужной впадины справа. Ушиб мягких тканей правой щечной области.";
+const reported=analyzeCombinedInjuries(reportedDiagnosis);
+assert.equal(reported.injuries.length,3,"sentences in one diagnosis field must be separated into three injuries");
+assert.equal(reported.injuries[0].candidate,null,"humeral epiphysis must remain unresolved until proximal/distal level and fracture type are clarified");
+assert.equal(reported.injuries[0].region,"humerus_epiphysis");
+assert.equal(reported.injuries[1].candidate,"59г","acetabular fracture must be recognized as a pelvic bone fracture");
+assert.equal(reported.injuries[1].percent,7);
+assert.equal(reported.injuries[2].candidate,"43","cheek soft-tissue contusion must be classified under point 43");
+assert.equal(reported.injuries[2].percent,0.1);
+assert.equal(reported.sumStatus,"blocked","unresolved humeral epiphysis must block combined calculation");
+console.log("Passed reported multi-injury diagnosis regression test.");
