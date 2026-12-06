@@ -39,3 +39,12 @@ assert.equal(unknownMixed.injuries.length,2,"unrecognized text must remain visib
 const lowerMulti=analyzeCombinedInjuries("Перелом шейки бедренной кости; Перелом наружной лодыжки");
 assert.equal(lowerMulti.sumStatus,"conditional");
 assert.equal(lowerMulti.candidateTotal,15);
+
+const surgeryLower=classifyInjury("Остеосинтез большеберцовой кости голени");
+assert.equal(surgeryLower.candidate,"65г");
+assert.equal(surgeryLower.percent,7);
+const amputationLower=classifyInjury("Ампутация стопы до уровня предплюсны");
+assert.equal(amputationLower.candidate,"66з");
+assert.equal(amputationLower.percent,30);
+const lowerOperationPair=analyzeCombinedInjuries("Перелом шейки бедренной кости; Эндопротезирование тазобедренного сустава");
+assert.equal(lowerOperationPair.sumStatus,"manual_review","lower-limb surgery must not be added automatically");
