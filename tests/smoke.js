@@ -193,3 +193,25 @@ console.log("Passed multi-format splitting, decimal and same-point safeguards.")
 const commaModifier=analyzeCombinedInjuries("Перелом наружной лодыжки, со смещением отломков");
 assert.equal(commaModifier.injuries.length,1,"commas inside a single injury description do not split it");
 console.log("Passed comma-boundary regression tests.");
+
+
+// Regression coverage for common ways multiple diagnoses are pasted into one field.
+const commaSeparated=analyzeCombinedInjuries("Перелом вертлужной впадины справа, ушиб мягких тканей правой щечной области");
+assert.equal(commaSeparated.injuries.length,2,"comma before a new injury type separates independent diagnoses");
+assert.equal(commaSeparated.injuries[0].candidate,"59г");
+assert.equal(commaSeparated.injuries[1].candidate,"43");
+const numbered=analyzeCombinedInjuries("1. Перелом диафиза лучевой кости предплечья\n2. Перелом одной пястной кости");
+assert.equal(numbered.injuries.length,2,"numbered list entries are separated");
+assert.equal(numbered.injuries[0].candidate,"54б");
+assert.equal(numbered.injuries[1].candidate,"56б");
+const commaFractures=analyzeCombinedInjuries("Перелом диафиза лучевой кости предплечья, перелом вертлужной впадины справа");
+assert.equal(commaFractures.injuries.length,2,"comma separates separately localized fractures");
+assert.equal(commaFractures.injuries[0].candidate,"54б");
+assert.equal(commaFractures.injuries[1].candidate,"59г");
+const modifierComma=analyzeCombinedInjuries("Закрытый перелом диафиза лучевой кости предплечья, перелом одной кости");
+assert.equal(modifierComma.injuries.length,1,"comma followed by a generic fracture qualifier must not split one diagnosis");
+assert.equal(modifierComma.sumStatus,"single_injury");
+const unknownMixedComma=analyzeCombinedInjuries("Перелом одной пястной кости, повреждение неустановленной области тела");
+assert.equal(unknownMixedComma.injuries.length,2,"unrecognized comma-separated text is preserved");
+assert.equal(unknownMixedComma.sumStatus,"blocked","unrecognized comma-separated fragment blocks summation");
+console.log("Passed comma-separated, numbered-list and unresolved-fragment regression tests.");
