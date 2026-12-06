@@ -68,7 +68,8 @@ const headSpineChestCases=[
  ["Перелом 2 ребер костного отдела","21в",4],
  ["Перелом 4 ребер костного отдела","21г",8],
  ["Проникающее ранение грудной клетки в плевральную полость","20",5],
- ["Повреждение легкого с пневмотораксом","19а",7],
+ ["Повреждение левого легкого с левосторонним пневмотораксом","19а",7],
+ ["Разрыв левого легкого с левосторонним гемопневмотораксом","19а",7],
  ["Удаление части легкого","19б",40],
  ["Торакотомия по поводу травмы без повреждения внутренних органов","22а",5]
 ];
@@ -76,6 +77,10 @@ for(const [input,code,pct] of headSpineChestCases){const r=classifyInjury(input)
 assert.equal(classifyInjury("Сотрясение головного мозга").percent,null,"concussion without treatment duration must not receive a percentage");
 assert.equal(classifyInjury("Перелом позвонка").percent,null,"vertebra count must be clarified");
 assert.equal(classifyInjury("Перелом ребер").percent,null,"rib count must be clarified");
+assert.equal(classifyInjury("Разрыв легкого").candidate,null,"isolated lung rupture must be recognized but not assigned point 19a without a listed complication");
+assert.equal(classifyInjury("Разрыв легкого").category,"chest","lung rupture must be routed to chest injury classification");
+assert.equal(classifyInjury("Разрыв обоих легких с двусторонним пневмотораксом").percent,null,"bilateral lung complications must not be assigned the unilateral point 19a percentage");
+assert.equal(classifyInjury("Разрыв легкого с пневмотораксом").percent,null,"point 19a requires documented laterality");
 console.log("Passed head, spine and chest classifier tests.");
 
 
