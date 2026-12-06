@@ -252,3 +252,7 @@ assert.equal(classifyInjury("Ожог I степени туловища площ
 assert.equal(classifyInjury("Ожог IV степени туловища площадью 0.2% поверхности тела").percent,null);
 assert.equal(classifyInjury("Рубец туловища").percent,null);
 console.log("Passed burns, frostbite, scars, internal-organ contusion and soft-tissue tests.");
+
+assert.equal(classifyInjury("Ожог IV степени туловища площадью 1.5% поверхности тела").percent,null,"point 37 does not allow assigning the III-degree 1–2% interval to IV-degree burns");
+assert.equal(classifyInjury("Ожог III–IV степени туловища площадью 1.5% поверхности тела").percent,null,"combined III–IV degree wording must be clarified");
+console.log("Passed IV-degree threshold and mixed-grade safeguards.");
