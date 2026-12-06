@@ -256,3 +256,23 @@ console.log("Passed burns, frostbite, scars, internal-organ contusion and soft-t
 assert.equal(classifyInjury("Ожог IV степени туловища площадью 1.5% поверхности тела").percent,null,"point 37 does not allow assigning the III-degree 1–2% interval to IV-degree burns");
 assert.equal(classifyInjury("Ожог III–IV степени туловища площадью 1.5% поверхности тела").percent,null,"combined III–IV degree wording must be clarified");
 console.log("Passed IV-degree threshold and mixed-grade safeguards.");
+
+const musculoskeletalCases=[
+ ["Полный разрыв одного ахиллова сухожилия стопы, показано оперативное лечение","44а",5],
+ ["Полный разрыв двух сухожилий кисти, рекомендовано оперативное лечение","44б",7],
+ ["Полный разрыв мышцы плеча, показано оперативное лечение","44в",10],
+ ["Полный разрыв трех сухожилий стопы, показано оперативное лечение","44г",10],
+ ["Полный разрыв трех сухожилий предплечья, показано оперативное лечение","44д",12],
+ ["Полный разрыв трех мышц бедра, показано оперативное лечение","44е",15],
+ ["Изолированный отрыв костного фрагмента ключицы","50а",4],
+ ["Эпифизеолиз ключицы","50б",5],
+ ["Перелом ключицы, разрыв одного сочленения с вывихом ключицы","50в",7],
+ ["Перелом ключицы и лопатки","50г",12],
+ ["Двойной перелом ключицы","50г",12]
+];
+for(const [input,code,pct] of musculoskeletalCases){const r=classifyInjury(input);assert.equal(r.candidate,code,input);assert.equal(r.percent,pct,input);}
+assert.equal(classifyInjury("Частичный разрыв ахиллова сухожилия, операция").percent,null,"partial tendon tear must not qualify under point 44");
+assert.equal(classifyInjury("Полный разрыв ахиллова сухожилия стопы").percent,null,"point 44 requires operative indication");
+assert.equal(classifyInjury("Полный разрыв сухожилий стопы, показано оперативное лечение").percent,null,"number of tendons must be established");
+assert.equal(classifyInjury("Перелом ключицы").percent,null,"isolated clavicle fracture requires correct point 50 subtype facts");
+console.log("Passed points 44 and 50 muscle/tendon and clavicle/scapula tests.");
