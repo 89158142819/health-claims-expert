@@ -61,6 +61,7 @@ function classify(text){
     recognized:true, original:text, fracture, region, isolatedTubercle,
     bothCondyles, oneCondyle, multipleDiaphysealLines,
     habitualDislocation:/привычн.{0,20}вывих плеча/.test(t),
+    avulsionMention:/отрыв костн/.test(t),
     comminuted:/многооскольчат|оскольчат/.test(t),
     displacement:/со смещен/.test(t) ? "Указано смещение" : "Смещение не указано"
   };
@@ -108,6 +109,9 @@ function analyze(text){
     } else if(data.multipleDiaphysealLines){
       body += '<div class="status warning">Кандидат требует проверки описания рентгенограммы</div>'+renderRule(rules.shaft[2])+
         '<div class="notice"><strong>Проверьте условия сноски 10.</strong><p>Нужно подтвердить две или более непересекающиеся поперечные либо косые линии полных переломов именно в области диафиза.</p></div>';
+    } else if(data.avulsionMention){
+      body += '<div class="status warning">Подпункт автоматически не выбран</div>'+renderRule(rules.shaft[0])+
+        '<div class="notice"><strong>Нужно проверить условие «не сочетающиеся с иными повреждениями».</strong><p>Отрыв костного фрагмента может относиться к подпункту 52 «а» (4%), но без проверки сочетанных повреждений нельзя назначить процент.</p></div>';
     } else {
       body += '<div class="status success">Предварительный кандидат</div>'+renderRule(rules.shaft[1]);
       if(data.comminuted){
