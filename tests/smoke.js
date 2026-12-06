@@ -167,3 +167,25 @@ assert.equal(reported.injuries[2].candidate,"43","cheek soft-tissue contusion mu
 assert.equal(reported.injuries[2].percent,0.1);
 assert.equal(reported.sumStatus,"blocked","unresolved humeral epiphysis must block combined calculation");
 console.log("Passed reported multi-injury diagnosis regression test.");
+
+
+// Regression coverage for other common combined-injury input formats and point grouping.
+const sentenceSeparated=analyzeCombinedInjuries("Перелом диафиза лучевой кости предплечья. Ушиб мягких тканей лица.");
+assert.equal(sentenceSeparated.injuries.length,2,"period-separated injuries are both retained");
+assert.equal(sentenceSeparated.sumStatus,"conditional");
+const lineSeparated=analyzeCombinedInjuries("Перелом наружной лодыжки\nПерелом одной плюсневой кости");
+assert.equal(lineSeparated.injuries.length,2,"newline-separated injuries are both retained");
+assert.equal(lineSeparated.sumStatus,"conditional");
+const bulletSeparated=analyzeCombinedInjuries("• Перелом наружной лодыжки • Ушиб мягких тканей лица");
+assert.equal(bulletSeparated.injuries.length,2,"bullet-separated injuries are both retained");
+assert.equal(bulletSeparated.sumStatus,"conditional");
+const decimalArea=analyzeCombinedInjuries("Ожог поверхности тела 0.5%");
+assert.equal(decimalArea.injuries.length,1,"decimal values must not be split at the decimal point");
+const samePointDifferentSubitems=analyzeCombinedInjuries("Повреждение глаза с дефектом радужки, подтверждено офтальмологом через 3 месяца. Снижение остроты зрения после травмы не менее чем в 2 раза.");
+assert.equal(samePointDifferentSubitems.sumStatus,"blocked","different subitems of the same numbered point must not be automatically summed");
+const samePointDistinctInjuries=analyzeCombinedInjuries("Перелом наружной лодыжки. Перелом внутренней лодыжки.");
+assert.equal(samePointDistinctInjuries.injuries.length,2,"different injury descriptions under one point must not be silently deduplicated");
+assert.equal(samePointDistinctInjuries.sumStatus,"blocked","separate injuries under the same point must block automatic summation");
+const duplicateSameText=analyzeCombinedInjuries("Перелом наружной лодыжки. Перелом наружной лодыжки.");
+assert.equal(duplicateSameText.injuries.length,1,"an exact repeated text is still deduplicated");
+console.log("Passed multi-format splitting, decimal and same-point safeguards.");
