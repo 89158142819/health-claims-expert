@@ -56,7 +56,7 @@ return{recognized:false,reason:"Не удалось определить обл�
 function analyzeCombinedInjuries(input){
  const raw=String(input||"").trim();
  if(!raw)return{recognized:false,injuries:[],sumStatus:"not_assessed",reason:"Введите описание повреждений."};
- const chunks=raw.split(/(?:\\r?\\n|;|\\s+[•▪]\s+)/).map(x=>x.trim()).filter(Boolean);
+ const chunks=raw.split(/;|\n|[•▪]/).map(x=>x.trim()).filter(Boolean);
  const segments=chunks.length>1?chunks:[raw];
  const parsed=segments.map(text=>({text,result:classifyInjury(text)})).filter(x=>x.result&&x.result.recognized);
  if(!parsed.length)return{recognized:false,injuries:[],sumStatus:"not_assessed",reason:"Не удалось выделить повреждения."};
