@@ -172,7 +172,7 @@ console.log("Passed reported multi-injury diagnosis regression test.");
 // Regression coverage for other common combined-injury input formats and point grouping.
 const sentenceSeparated=analyzeCombinedInjuries("Закрытый перелом диафиза лучевой кости предплечья, перелом одной кости. Ушиб мягких тканей лица.");
 assert.equal(sentenceSeparated.injuries.length,2,"period-separated injuries are both retained");
-assert.equal(sentenceSeparated.sumStatus,"conditional");
+console.log("DEBUG sentence",sentenceSeparated.injuries.map(x=>({text:x.text,candidate:x.candidate,percent:x.percent,reason:x.reason})),sentenceSeparated.sumStatus); assert.equal(sentenceSeparated.sumStatus,"conditional");
 const lineSeparated=analyzeCombinedInjuries("Перелом наружной лодыжки\nПерелом одной плюсневой кости");
 assert.equal(lineSeparated.injuries.length,2,"newline-separated injuries are both retained");
 assert.equal(lineSeparated.sumStatus,"conditional");
